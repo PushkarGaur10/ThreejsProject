@@ -363,3 +363,21 @@
   }
 }
 
+
+
+
+.slideC {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.slide,
+.reflection {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.btns svg {
+  color: white;
+  font-size: 32px;
+}

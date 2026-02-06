@@ -11,7 +11,6 @@ import {
 import styles from "@/styles/Ball.module.css";
 
 const Ball = (props) => {
-  // Use a default image if props.imgUrl is not provided
   const [decal] = useTexture([props.imgUrl || '/skills/html1.png']);
 
   return (
@@ -54,7 +53,6 @@ const SkillsOverlay = () => (
 );
 
 const BallCanvas = ({ icon }) => {
-  // Provide a default icon if none is passed
   const imageUrl = icon || '/skills/html1.png';
 
   return (

@@ -1,68 +1,89 @@
-"use client"; // Required for Framer Motion in Next.js App Router
+"use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useLayoutEffect, useRef } from "react";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 import Image from "next/image";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 
-import styles from "@/styles/Experience.module.css"; // Import CSS Module
+import styles from "@/styles/Experience.module.css";
 
-// Animation Variants
-const riseUpVariant = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-  };
+gsap.registerPlugin(ScrollTrigger);
 
 export const experiences = [
-    {
-      id: 1,
-      title: "Full Stack Developer",
-      company_name: "Upskilledu Solutions",
-      icon: "/Projects/U.png", // Place your icon in public/icons/
-      iconBg: "#131313",
-      date: "Mar 2024 - present",
-      points: [
-        "I have worked with ReactJs, NextJs, NodeJs, MongoDB, TailwindCSS, JWT, Redux Toolkit, BCrypt, ExpressJS.",
-        "Led a team of developers in the successful redesign of websites, resulting in improved user experience and positive client feedback.",
-        "Resolved critical performance issues by identifying and refactoring inefficient code sections, resulting in a 50% improvement in application responsiveness.",
-      ],
-    },
-    {
-      id: 2,
-      title: "Front End Developer",
-      company_name: "Hyperglot Review",
-      icon: "/Projects/H.jpg",
-      iconBg: "#131313",
-      date: "Mar 2023 - Mar 2024",
-      points: [
-        "I worked with ReactJs, NextJs, NodeJs, Redux, SQL, Strapi Headless CMS, Styled Components,Postgresql, Framer motion on several projects and used my experience for writing clean, readable and reusable code",
-        "Pioneered the adoption of Nextjs which improved development efficiency by 200%.",
-      ],
-    },
-    {
-      id: 3,
-      title: "Web Developer",
-      company_name: "Hyperglot Review",
-      icon: "/Projects/H.jpg", // Place your icon in public/icons/
-      iconBg: "#131313",
-      date: "Dec 2022 - Mar 2023",
-      points: [
-        "I worked with HTML, CSS, Bootstrap, Javascript, jquery, Nodejs, slider libraries, external API endpoints on multiple projects and collabrated with the team and gained experience.",
-        "Reduced page load times by 30% through implementation of efficient coding practices and image optimization.",
-      ],
-    },
-  ];
-  
+  {
+    id: 1,
+    title: "Full Stack Developer",
+    company_name: "Upskilledu Solutions",
+    icon: "/Projects/U.png",
+    iconBg: "#131313",
+    date: "Mar 2024 - present",
+    points: [
+      "Worked with ReactJs, NextJs, NodeJs, MongoDB, TailwindCSS, JWT, Redux Toolkit, BCrypt, ExpressJS.",
+      "Led a team of developers in redesign projects improving UX.",
+      "Improved application responsiveness by 50% via refactoring.",
+    ],
+  },
+  {
+    id: 2,
+    title: "Front End Developer",
+    company_name: "Hyperglot Review",
+    icon: "/Projects/H.jpg",
+    iconBg: "#131313",
+    date: "Mar 2023 - Mar 2024",
+    points: [
+      "Worked with React, NextJs, Redux, Strapi, PostgreSQL, Framer Motion.",
+      "Improved development efficiency by 200% via Next.js adoption.",
+    ],
+  },
+  {
+    id: 3,
+    title: "Web Developer",
+    company_name: "Hyperglot Review",
+    icon: "/Projects/H.jpg",
+    iconBg: "#131313",
+    date: "Dec 2022 - Mar 2023",
+    points: [
+      "Worked with HTML, CSS, Bootstrap, JavaScript, jQuery, APIs.",
+      "Reduced page load time by 30% using optimization techniques.",
+    ],
+  },
+];
 
 const ExperienceCard = ({ experience }) => {
+  const cardRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+
+    return () => ScrollTrigger.getAll().forEach(t => t.kill());
+  }, []);
+
   return (
     <VerticalTimelineElement
+      ref={cardRef}
       contentStyle={{ background: "#131313", color: "#fff" }}
-      contentArrowStyle={{ borderRight: "7px solid rgb(224, 224, 224)" }}
+      contentArrowStyle={{ borderRightColor: "#e0e0e0" }}
       date={experience.date}
       iconStyle={{ background: experience.iconBg }}
       icon={
@@ -77,14 +98,12 @@ const ExperienceCard = ({ experience }) => {
         </div>
       }
     >
-      <div>
-        <h3 className={styles.title}>{experience.title}</h3>
-        <p className={styles.company}>{experience.company_name}</p>
-      </div>
+      <h3 className={styles.title}>{experience.title}</h3>
+      <p className={styles.company}>{experience.company_name}</p>
 
       <ul className={styles.pointsList}>
-        {experience.points.map((point, index) => (
-          <li key={index} className={styles.point}>
+        {experience.points.map((point, i) => (
+          <li key={i} className={styles.point}>
             {point}
           </li>
         ))}
@@ -94,27 +113,42 @@ const ExperienceCard = ({ experience }) => {
 };
 
 const Experience = () => {
+  const headingRef = useRef(null);
+
+useLayoutEffect(() => {
+  const ctx = gsap.context(() => {
+    gsap.fromTo(
+      headingRef.current.querySelectorAll("p, h2"),
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: headingRef.current,
+          start: "top 80%",
+        },
+      }
+    );
+  });
+
+  return () => ctx.revert();
+}, []);
+
+
   return (
     <>
-     <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: false, amount: 0.3 }}
-        variants={riseUpVariant}
-        className={styles.textContainer}
-      >
-        <motion.p className={styles.sectionSubText} variants={riseUpVariant}>
-          What I have done so far
-        </motion.p>
-        <motion.h2 className={styles.sectionHeadText} variants={riseUpVariant}>
-          Work Experience.
-        </motion.h2>
-      </motion.div>
+      <div ref={headingRef} className={styles.textContainer}>
+        <p className={styles.sectionSubText}>What I have done so far</p>
+        <h2 className={styles.sectionHeadText}>Work Experience.</h2>
+      </div>
 
       <div className={styles.container}>
         <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
+          {experiences.map((exp) => (
+            <ExperienceCard key={exp.id} experience={exp} />
           ))}
         </VerticalTimeline>
       </div>

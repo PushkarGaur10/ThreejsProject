@@ -33,7 +33,7 @@ const ContactForm = () => {
 
     emailjs
       .send(
-        'service_is73nbr',
+        'service_n864aiy',
         'template_faxqlfg',
         {
           from_name: form.name,
@@ -115,7 +115,6 @@ const ContactForm = () => {
         </form>
       </div>
 
-      {/* Notification Modal */}
       <AnimatePresence>
         {notification && (
           <motion.div

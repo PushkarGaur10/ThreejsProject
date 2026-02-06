@@ -7,32 +7,28 @@ import WaveParticles from './Waveparticles';
 
 const ParticleModel = ({ setLoading, scale }) => {
   const { scene } = useGLTF("/Three/flower.glb", true, (loader) => {
-    loader.manager.onLoad = () => setLoading(false); // Set loading false when model loads
+    loader.manager.onLoad = () => setLoading(false); 
   });
   const particlesRef = useRef();
  
   useEffect(() => {
-    // Create an empty buffer geometry
     const particleGeometry = new THREE.BufferGeometry();
     const vertices = [];
     const colors = [];
 
-    // Define gradient colors
     const colorStops = {
-      left: new THREE.Color(0xFDA172), // Skin Pink (on the left side)
-      leftMiddle: new THREE.Color(0xFA8128), // Orange (middle-left)
-      middle: new THREE.Color(0xED7014), // Red (middle)
-      right: new THREE.Color(0x800020), // Burgundy Red (on the right side)
-      red: new THREE.Color(0xFF0000), // Burgundy Red (on the right side)
-      black: new THREE.Color(0x000000), // Burgundy Red (on the right side)
+      left: new THREE.Color(0xFDA172),
+      leftMiddle: new THREE.Color(0xFA8128), 
+      middle: new THREE.Color(0xED7014),
+      right: new THREE.Color(0x800020),
+      red: new THREE.Color(0xFF0000),
+      black: new THREE.Color(0x000000), 
     };
 
-    // Collect all vertices from the model
     const allVertices = [];
     let minX = Infinity;
     let maxX = -Infinity;
 
-    // Traverse the model's scene to find all meshes and extract their vertices
     scene.traverse((child) => {
       if (child.isMesh) {
         const positionAttribute = child.geometry.attributes.position;
@@ -46,15 +42,13 @@ const ParticleModel = ({ setLoading, scale }) => {
 
           allVertices.push(vertex);
 
-          // Track min and max X positions (instead of Y)
           if (vertex[0] < minX) minX = vertex[0];
           if (vertex[0] > maxX) maxX = vertex[0];
         }
       }
     });
 
-    // Randomly select a percentage of vertices
-    const particleCount = Math.floor(allVertices.length * 0.4); // Choose 20% of the vertices
+    const particleCount = Math.floor(allVertices.length * 0.4);
     const selectedIndices = new Set();
 
     while (selectedIndices.size < particleCount) {
@@ -62,35 +56,32 @@ const ParticleModel = ({ setLoading, scale }) => {
       selectedIndices.add(randomIndex);
     }
 
-    // Create vertices and colors arrays based on the selected indices
     selectedIndices.forEach((index) => {
       const vertex = allVertices[index];
       vertices.push(...vertex);
 
-      // Map X position to a color gradient
       const xPos = vertex[0];
-      const t = (xPos - minX) / (maxX - minX); // Normalize X position between 0 and 1
+      const t = (xPos - minX) / (maxX - minX); 
 
       let color;
       if (t > 0.85) {
-        color = colorStops.black; // Burgundy Red on the far right
+        color = colorStops.black; 
       }
       else if (t > 0.65) {
-        color = colorStops.right; // Burgundy Red on the far right
+        color = colorStops.right; 
       } else if (t > 0.55) {
-        color = colorStops.red; // Red in the middle
+        color = colorStops.red; 
       }else if (t > 0.35) {
-        color = colorStops.middle; // Red in the middle
+        color = colorStops.middle;
       } else if (t > 0.20) {
-        color = colorStops.leftMiddle; // Orange in the middle-left
+        color = colorStops.leftMiddle; 
       } else {
-        color = colorStops.left; // Skin Pink on the far left
+        color = colorStops.left; 
       }
 
-      colors.push(color.r, color.g, color.b); // Push the RGB values
+      colors.push(color.r, color.g, color.b); 
     });
 
-    // Convert vertices and colors arrays to Float32Arrays
     particleGeometry.setAttribute(
       'position',
       new THREE.Float32BufferAttribute(vertices, 3)
@@ -100,56 +91,52 @@ const ParticleModel = ({ setLoading, scale }) => {
       new THREE.Float32BufferAttribute(colors, 3)
     );
 
-    // Create a Points material (particles) with vertex colors enabled
     const particleMaterial = new THREE.PointsMaterial({
       size: 0.015,
-      vertexColors: true, // Enable vertex colors
+      vertexColors: true,
     });
 
-    // Create a Points mesh from the geometry and material
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     particlesRef.current.add(particles);
   }, [scene]);
 
-  // Return the group and ensure its position is centered
   return (
     <group
       ref={particlesRef}
-      scale={[scale, scale, scale]} // Apply dynamic scaling
-      position={[0, 0, 0]} // Ensure the model is centered
+      scale={[scale, scale, scale]} 
+      position={[0, 0, 0]}
       rotation={[
-        THREE.MathUtils.degToRad(-220), // X-axis 90° clockwise
-        THREE.MathUtils.degToRad(-90),  // Y-axis 90° anticlockwise
-        0,                              // Z-axis
+        THREE.MathUtils.degToRad(-220), 
+        THREE.MathUtils.degToRad(-90), 
+        0,                             
       ]}
     />
   );
 };
 
 const ParticleViewer = ({ setLoading }) => {
-  const [scale, setScale] = useState(1); // Default scale (100%)
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
-    // Function to check screen size and update scale
     const updateScale = () => {
       if (window.matchMedia("(max-width: 768px)").matches) {
-        setScale(0.75); // Scale down to 60% on mobile
+        setScale(0.75); 
       } else {
-        setScale(1); // Full scale on desktop
+        setScale(1); 
       }
     };
 
-    updateScale(); // Initial check
-    window.addEventListener("resize", updateScale); // Listen for resizes
+    updateScale(); 
+    window.addEventListener("resize", updateScale); 
 
     return () => {
-      window.removeEventListener("resize", updateScale); // Cleanup listener
+      window.removeEventListener("resize", updateScale);
     };
   }, []);
 
   return (
     <>
-    <Canvas camera={{ position: [0, 0, 4.5], fov: 75 }}> {/* Adjust camera position for better view */}
+    <Canvas camera={{ position: [0, 0, 4.5], fov: 75 }}> 
       <ambientLight intensity={0.5} />
       <directionalLight position={[5, 5, 5]} intensity={5} color='white' />
 

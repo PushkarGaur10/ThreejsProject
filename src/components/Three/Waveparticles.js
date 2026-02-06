@@ -8,28 +8,26 @@ const createParticleSystem = (radius, particleCount) => {
   const colors = [];
 
   const colorsByRegion = {
-    left: new THREE.Color(0xFDA172), // Skin Pink (on the left side)
-    leftMiddle: new THREE.Color(0xFA8128), // on the edge
-    middle: new THREE.Color(0xED7014), // middle to edge
+    left: new THREE.Color(0xFDA172), 
+    leftMiddle: new THREE.Color(0xFA8128), 
+    middle: new THREE.Color(0xED7014), 
     red: new THREE.Color(0xFF0000),
   };
 
-  const colorStart = new THREE.Color(0xff5733); // Start color
-  const colorEnd = new THREE.Color(0xffc300); // End color
+  const colorStart = new THREE.Color(0xff5733); 
+  const colorEnd = new THREE.Color(0xffc300); 
 
   for (let i = 0; i < particleCount; i++) {
     const r = radius + Math.random() * 0.1;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
 
-    // Generate spherical coordinates
-    const x = r * Math.sin(phi) * Math.cos(theta) * 2; // Increase horizontal spread
-    const y = (r * Math.sin(phi) * Math.sin(theta)) * 0.2; // Reduce vertical spread
-    const z = r * Math.cos(phi) * 2; // Increase horizontal spread
+    const x = r * Math.sin(phi) * Math.cos(theta) * 2; 
+    const y = (r * Math.sin(phi) * Math.sin(theta)) * 0.2; 
+    const z = r * Math.cos(phi) * 2;
 
     positions.push(x, y, z);
 
- // Assign colors based on the x-coordinate
  let color;
  if (x < -1) {
    color = colorsByRegion.left;
@@ -66,7 +64,7 @@ const WaveParticles = ({ radius = 1.5, amplitude = 0.01, speed = 1, rotation = [
   const particlesRef = useRef();
 
   if (!particlesRef.current) {
-    particlesRef.current = createParticleSystem(radius, 1000); // Pre-create particles
+    particlesRef.current = createParticleSystem(radius, 1000); 
   }
 
   useFrame(({ clock }) => {
@@ -78,9 +76,8 @@ const WaveParticles = ({ radius = 1.5, amplitude = 0.01, speed = 1, rotation = [
       const y = positions[i + 1];
       const z = positions[i + 2];
 
-      // Apply wave motion subtly to the y-coordinate
-      const waveEffect = amplitude * Math.sin(2 * Math.PI * (x + time) * 0.5); // Reduced amplitude effect
-      positions[i + 1] = y + waveEffect * 0.3; // Further limit the wave effect on y
+      const waveEffect = amplitude * Math.sin(2 * Math.PI * (x + time) * 0.5);
+      positions[i + 1] = y + waveEffect * 0.3;
     }
 
     particlesRef.current.geometry.attributes.position.needsUpdate = true;

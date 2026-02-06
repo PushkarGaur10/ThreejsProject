@@ -5,14 +5,12 @@ const Loader = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Listen for the window load event
     const handleLoad = () => {
       setLoading(false);
     };
 
     window.addEventListener('load', handleLoad);
 
-    // Fallback: hide loader after 3 seconds even if load event doesn't fire
     const timer = setTimeout(() => setLoading(false), 3000);
 
     return () => {
