@@ -40,7 +40,7 @@ const SliderContent = (props) => {
             className={styles.images}
             src={props.img}
             width={400}
-            height={400}
+            height={500}
             alt=""
           />
           <div className={styles.icons}>
@@ -48,22 +48,43 @@ const SliderContent = (props) => {
           </div>
         </div>
 
-        <div
-          className={styles.cardFace}
-          style={{
-            transform: "rotateY(180deg)",
-            backfaceVisibility: "hidden",
-            position: "absolute",
-            inset: 0,
-          }}
-        >
-          <div className={styles.infoContent}>
-            <h2>{props.title}</h2>
-          </div>
-          <div className={styles.icons}>
-            <RxCross2 onClick={() => setFlipped(false)} />
-          </div>
-        </div>
+<div
+  className={styles.cardFace}
+  style={{
+    transform: "rotateY(180deg)",
+    backfaceVisibility: "hidden",
+    position: "absolute",
+    inset: 0,
+  }}
+>
+  <div className={styles.infoContent}>
+    <h2 className={styles.projectTitle}>{props.title}</h2>
+
+    <div className={styles.techGrid}>
+      {props.technologies?.map((tech, i) => (
+        <span key={i} className={styles.techItem}>
+          {tech}
+        </span>
+      ))}
+    </div>
+
+    {props.link && (
+      <a
+        href={props.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.projectLink}
+      >
+        Visit Project →
+      </a>
+    )}
+  </div>
+
+  <div className={styles.icons}>
+    <RxCross2 onClick={() => setFlipped(false)} />
+  </div>
+</div>
+
       </div>
     </div>
   );
